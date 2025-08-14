@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Translator</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+<body class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+    <div class="bg-white shadow-lg rounded-lg p-6 w-full max-w-lg">
+        <h1 class="text-2xl font-bold text-center mb-6 text-gray-800">Language Translator</h1>
+        <div class="space-y-4">
+            <!-- Input Text -->
+            <div>
+                <label for="input-text" class="block text-sm font-medium text-gray-700">Input Text</label>
+                <textarea
+                    id="input-text"
+                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    rows="4"
+                    placeholder="Enter text to translate (e.g., hello, good morning)"
+                ></textarea>
+            </div>
+
+            <!-- Target Language -->
+            <div>
+                <label for="target-lang" class="block text-sm font-medium text-gray-700">Target Language</label>
+                <select
+                    id="target-lang"
+                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-indigo-500 focus:border-indigo-500"
+                >
+                    <option value="">Select a language</option>
+                    <option value="spanish">Spanish</option>
+                    <option value="french">French</option>
+                   <option value="italian">Italian</option>
+                    <option value="portuguese">Portuguese</option>
+                    <option value="german">German</option>
+                    <option value="russian">Russian</option>
+                    <option value="japanese">Japanese</option>
+                    <option value="chinese">Chinese</option>
+                    <option value="arabic">Arabic</option> 
+                    <option value="hindi">Hindi</option>
+                   <option value="kannada">Kannada</option>
+                    <option value="korean">Korean</option> 
+                </select>
+            </div>
+
+            <!-- Translate Button -->
+            <button
+                id="translate-btn"
+                type="button"
+                class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+                Translate
+            </button>
+
+            <!-- Error Message -->
+            <p id="error" class="text-red-500 text-center hidden"></p>
+
+            <!-- Translated Text -->
+            <div>
+                <label for="translated-text" class="block text-sm font-medium text-gray-700">Translated Text</label>
+                <textarea
+                    id="translated-text"
+                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 bg-gray-50"
+                    rows="4"
+                    readonly
+                    placeholder="Translation will appear here..."
+                ></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
